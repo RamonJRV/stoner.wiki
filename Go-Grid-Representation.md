@@ -8,6 +8,10 @@ Our grid representation has to be two things: **small** and **fast**.
 
 On average each game is a sequence of 250 grids.  By the ko rule each grid has to be distinct from the others in the sequence.  To analyze millions of games, with a significant percentage of the games in RAM, we need our representation to not take too much space.
 
+### Most Efficient Representation
+
+
+
 ## Fast
 
 I got shit to do with my life, I'm not trying to wait on these damn machines to transition from one grid state to the next.  Lookups also have to be fast since each grid will be an "observation" (to use ML parlance) so we need to be able to stack them up quickly for supervised learning.
