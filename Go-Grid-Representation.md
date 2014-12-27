@@ -24,6 +24,42 @@ My first thought was: why am I spending my time coming up with efficient grid st
 
 How does the naive approach hold up?  
 
-* Speed : fast, single array index.  
-* Size : 361 Bytes * 8 bits/Byte = 2888.  5 times bigger than the most efficient way.  Our stoner has a headache...
-    
+* Time  : fast lookup/setting, single array index.  
+* Space : 361 Bytes * 8 bits/Byte = 2888.  5 times bigger than the most efficient way.  Our stoner has a headache from all the extra bits in his head. :( 
+
+# "Compact" Approach
+
+After the naive attempt I watched 2 more episodes of The Wire and then I realized: my package is too big for my heroin, I mean bits.  I'm using a 8 bits to hold 1 of 3 possible values.  I only need 2 bits for that!
+
+    side   b1  b0
+    EMPTY   0   0
+    WHITE   0   1
+    BLACK   1   0
+
+I'll call each one of those two bit pairs (b1,b0) a "Point".
+
+But there's no direct way to store these 2-bit (low down dirty) points in Scala when the smallest type is a Byte.  Intro to CS book here to the rescue: I can store 16 Points in a single 32-bit Int using bitwise operations.  I went with Int because I read on the web that all arithmetic operations in Java/Scala are done in Ints so need to waste time casting between Byte and Int.
+
+So a Single Int, which I'll refer to as a "Bucket" (`type Bucket = Int`) holds points as follows (little endian style):
+
+    ...| P1  |  P0
+    ...|b4|b3|b1|b0
+
+Then an `Array[Bucket]` can hold enough buckets to store the grid:
+
+    //361 Points
+    //+1 for the leftovers than don't all fit
+    gridArray : Array[Bucket] = new Array[Bucket](361 / POINTS_PER_BUCKET + 1) 
+
+Evaluating our naive approach:
+
+* Speed : Point getting is an array lookup + 2 bit shifts, Point setting is array lookup + 3 bit operations.
+* Space : 32 * (361 / 16 + 1) = 736 bits.  Only 1.3 times bigger than the best.  Stoner is back to kissing the sky :)
+
+# Further Research
+
+1. Only 1.5% of all grid configurations are legal (according to the Rules of Go).  Maybe that could be exploited.
+
+2. A more compact bit representation couldn't hurt, my 2-bit storage can hold 4 possible values, I'm only using 3.
+
+3. Compression.
