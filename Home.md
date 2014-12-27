@@ -2,3 +2,4 @@ Welcome to the stoner wiki!  This is where I'll keep the descriptions of various
 
 #Sections
 * [Programming Research](https://github.com/RJRyV/stoner/wiki/Programming-Research)
+* [Machine Learning Research](https://github.com/RJRyV/stoner/wiki/Machine-Learning-Research)
