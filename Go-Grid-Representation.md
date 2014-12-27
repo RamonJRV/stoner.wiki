@@ -12,7 +12,7 @@ On average each game is a sequence of 250 grids.  By the ko rule each grid has t
 
 ### Most Efficient Representation
 
-The number of possible grids is 3^361 ~ 2^572.17.  So in pure binary representation the minimum number of bits necessary to accommodate all grids is 573.  Anything more than that is grizzle. 
+The number of possible grids is 3^361 ~ 2^572.17.  So in pure binary representation the minimum number of bits necessary to accommodate all grids is 573 (with no compression).  Any storage used beyond 573 bits is grizzle. 
 
 ## Fast
 
@@ -25,5 +25,5 @@ My first thought was: why am I spending my time coming up with efficient grid st
 How does the naive approach hold up?  
 
 * Speed : fast, single array index.  
-* Size : 361 * 19 *19 = 130321.  Stoner is not happy :(
+* Size : 361 Bytes * 8 bits/Byte = 2888.  5 times bigger than the most efficient way.  Our stoner has a headache...
     
