@@ -12,7 +12,7 @@ On average each game is a sequence of 250 grids.  By the ko rule each grid has t
 
 ### Most Efficient Representation
 
-The number of possible grids is 3^361 ~ 2^572.17.  So in pure binary representation the minimum number of bits necessary to accommodate all grids is 573.  Anything more than that is pure body fat. 
+The number of possible grids is 3^361 ~ 2^572.17.  So in pure binary representation the minimum number of bits necessary to accommodate all grids is 573.  Anything more than that is grizzle. 
 
 ## Fast
 
@@ -20,3 +20,10 @@ I got shit to do with my life, I'm not trying to wait on these damn machines to 
 
 # Naive Approach
 
+My first thought was: why am I spending my time coming up with efficient grid storing techniques when life is finite.  Then I got distracted watching The Wire re-runs, that show fucking rocks!  After a few episodes I realized the easiest way to store the grid is using an Array[Byte] of length 361.  Each Byte would store one of three values: EMPTY = 0, WHITE = 1, BLACK = 2.  
+
+How does the naive approach hold up?  
+
+* Speed : fast, single array index.  
+* Size : 361 * 19 *19 = 130321.  Stoner is not happy :(
+    
