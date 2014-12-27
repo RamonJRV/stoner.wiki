@@ -2,4 +2,8 @@ A go grid is simply an N x N coordinate space (N usually being 9, 13, or 19) whe
 
 # Motivation
 
-Our grid representation has to be two things: *small* and *fast*.
+Our grid representation has to be two things: **small** and **fast**.
+
+## Small
+
+## Fast
