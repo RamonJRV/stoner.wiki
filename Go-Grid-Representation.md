@@ -1,0 +1,1 @@
+A go grid is simply an N x N coordinate space (N usually being 9, 13, or 19) where each coordinate is one of three values: EMPTY, WHITE, or BLACK.  
