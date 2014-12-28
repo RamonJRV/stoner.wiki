@@ -33,7 +33,7 @@ My first thought was: why am I spending my time coming up with efficient grid st
 How does the naive approach hold up?  
 
 * Time  : fast lookup/setting, single array index.  
-* Space : 361 Bytes * 8 bits/Byte = 2888.  5 times bigger than the most efficient way.  Our stoner has a headache from all the extra bits in his head. :( 
+* Space : 361 Bytes * 8 bits/Byte = 2888.  This is 5x bigger than the most efficient way.  Our stoner has a headache from all the extra bits in his head. :( 
 
 # "Compact" Approach
 
