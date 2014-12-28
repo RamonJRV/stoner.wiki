@@ -28,7 +28,7 @@ I got shit to do with my life, I'm not trying to wait on these damn machines to 
 
 # Naive Approach
 
-My first thought was: why am I spending my time coming up with efficient grid storing techniques when life is finite.  Then I got distracted watching The Wire re-runs, that show fucking rocks!  After a few episodes I realized the easiest way to store the grid is using an Array[Byte] of length 361.  Each Byte would store one of three values: EMPTY = 0, WHITE = 1, BLACK = 2.  
+My first thought was: why am I spending my time coming up with efficient grid storing techniques when life is finite.  Then I got distracted watching The Wire re-runs, that show fucking rocks!  After a few episodes I realized the easiest way to store the grid is to flatten the 2-D grid into a 1-D `Array[Byte]` of length 361 (19x19).  Each Byte would store one of three values: EMPTY = 0, WHITE = 1, BLACK = 2.  
 
 How does the naive approach hold up?  
 
