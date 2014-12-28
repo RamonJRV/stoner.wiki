@@ -4,7 +4,7 @@ CODE IS AT: [stoner.board.CompactGrid](https://github.com/RJRyV/stoner/blob/mast
 
 A go grid is simply an N x N coordinate space (N usually being 9, 13, or 19) where each coordinate is one of three values: EMPTY, WHITE, or BLACK.  
 
-Any translation in stoner from the 2-D real world to 1-D Arrays will be done column major (fortran like a mofo).  This is because the sgf file format does a (column, row) labelling of coordinates:
+**Side Note**: Any translation in stoner from the 2-D real world to 1-D Arrays will be done column major (fortran like a mofo).  This is because the sgf file format does a (column, row) labelling of coordinates:
 
 ![](http://www.red-bean.com/sgf/images/TA2.gif)
 
