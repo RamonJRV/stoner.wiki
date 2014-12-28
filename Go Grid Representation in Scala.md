@@ -59,7 +59,7 @@ Then an `Array[Bucket]` can hold enough buckets to store the grid:
     //+1 for the leftovers than don't all fit
     gridArray : Array[Bucket] = new Array[Bucket](361 / POINTS_PER_BUCKET + 1) 
 
-Evaluating our naive approach:
+Evaluating our compact approach:
 
 * Speed : Point getting is an array lookup + 2 bit shifts, Point setting is array lookup + 3 bit operations.
 * Space : 32 * (361 / 16 + 1) = 736 bits.  Only 1.3 times bigger than the best.  Stoner is back to kissing the sky :)
