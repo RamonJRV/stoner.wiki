@@ -40,7 +40,7 @@ After the naive attempt I watched 2 more episodes of The Wire and then I realize
 
 I'll call each one of those two bit pairs (b1,b0) a "Point".
 
-But there's no direct way to store these 2-bit (low down dirty) points in Scala when the smallest type is a Byte.  Intro to CS book here to the rescue: I can store 16 Points in a single 32-bit Int using bitwise operations (`val POINTS_PER_BUCKET : Int = 16`).  I went with Int because I read on the web that all arithmetic operations in Java/Scala are done in Ints so need to waste time casting between Byte and Int.
+But there's no direct way to store these 2-bit (low down dirty) points in Scala when the smallest type is a Byte.  Intro to CS book here to the rescue: I can store 16 Points in a single 32-bit Int using bitwise operations (`val POINTS_PER_BUCKET : Int = 16`).  I went with Integers because I read on the web that all arithmetic operations in Java/Scala are done using Ints so no need to waste time casting between Byte and Int.
 
 So a Single Int, which I'll refer to as a "Bucket" (`type Bucket = Int`) holds points as follows (little endian style):
 
