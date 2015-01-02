@@ -53,6 +53,11 @@ Now all we have to do is compare our possible state of the game to all previous 
 
     def isKo(move : Move) : Boolean = !grids.find(_ == setStoneWithKill(move)).isEmpty
 
+`grids.find` will search through all of the previous grid states and look for a grid where the predicate is true, namely `_ == setStoneWithKill(move)`, e.g. is a previous grid `_` equal to our possible grid?  I hot-wired `hashCode` for the `Grid` class so it does internal representation equality instead of reference equality.  If the find cannot identify a previous grid that matches then its result is empty and is therefore not a ko!
+
+Voila
+=====
+With a single line of functional code I was able to do a rather remarkable feat of searching through the history of a game and determining whether or not the past was indeed prologue.
 
 ### References
 
