@@ -53,7 +53,7 @@ I bet you're asking: "WTF does that do?"  Martin Odersky said the `/:` symbol wa
 
 Now all we have to do is compare our possible state of the game to all previous states of the game:
 
-    def isKo(move : Move) : Boolean = !grids.exists(_ == setStoneWithKill(move))
+    def isKo(move : Move) = !grids.exists(_ == setStoneWithKill(move))
 
 `grids.exists` will search through all of the previous grid states and look for a grid where the predicate is true, namely `_ == setStoneWithKill(move)`, e.g. is a previous grid `_` equal to our possible grid?  I hot-wired `hashCode` for the `Grid` class so it does internal representation equality instead of reference equality.  If there exists a previous grid that matches the possible new grid then it returns true as is therefore not a ko.
 
