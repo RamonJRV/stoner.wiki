@@ -1,7 +1,6 @@
 The line of code following this very paragraph is exactly why I chose Scala for this research environment (you looked didn't you).  When I first heard of Scala it took me back to terrible memories in which I, dear reader, was a meek freshman at the bastion of {scientific, engineering} knowledge: MIT.  And during those cold, dark, days they would torture your beloved story teller //FIXME with puzzles of recursion and functional programming.  But, after several months of inspection and interrogation I have found beauty in lines such as the following:
 
-    def isKo(move : Move) : Boolean =             
-      !grids.find(_ == setStoneWithKill(move)).isEmpty
+    def isKo(move : Move) = !grids.find(_ == setStoneWithKill(move)).isEmpty
 
 Motivation
 ==========
@@ -39,6 +38,22 @@ Each board holds a history of board representations from the previous state of p
      ...
 
 The Board is constructed with an Indexed Sequence of StateTransitions.  Upon construction Board creates an internal value `grids` which is the result of the `scanLeft` function.  `scanLeft` does a fold left but keeps the intermediate values (see explanation below for fold left.  
+
+The `g.set` functions just flips the position `p` from any side to side `s`.  `setStoneWithKill` is a whole other story.
+
+The meat of `setStoneWithKill` is the super awesome fold left function:
+    val fallenSoldiers = //... a Set of Positions of stones that have been killed 
+    (grids.last /: fallenSoldiers)(_.set(_, EMPTY)).set(move.pos, move.side)
+
+I bet you're asking: "WTF does that do?"  Martin Odersky said the `/:` symbol was supposed to look like a domino falling forward.  `grids.last`, we already know from before, is just the last state representation of the grid.  All we have to do is define what it means when a grid falls into fallen soldiers: `_.set(_,EMPTY)`.  The first `_` is a grid and the second `_` is a fallenSoldier (a Position of a killed stone).  The result of the set function is a new grid with the updated state.  That new grid collides into the next domino, I mean Position, and so on until the final grid has no more dominos to fall into and is returned by the fold left.
+
+###2. Compare that possible state
+
+Now all we have to do is compare our possible state of the game to all previous states of the game:
+
+    def isKo(move : Move) : Boolean = !grids.find(_ == setStoneWithKill(move)).isEmpty
+
+
 ### References
 
 [1] Christopher Clark, Amos Storkey [Teaching Deep Convolutional Neural Networks to Play Go](http://arxiv.org/abs/1412.3409).  2014
