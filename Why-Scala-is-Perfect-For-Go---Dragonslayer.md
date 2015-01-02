@@ -1,16 +1,44 @@
 The line of code following this very paragraph is exactly why I chose Scala for this research environment (you looked didn't you).  When I first heard of Scala it took me back to terrible memories in which I, dear reader, was a meek freshman at the bastion of {scientific, engineering} knowledge: MIT.  And during those cold, dark, days they would torture your beloved story teller //FIXME with puzzles of recursion and functional programming.  But, after several months of inspection and interrogation I have found beauty in lines such as the following:
 
     def isKo(move : Move) : Boolean =             
-      !grids.find(_ == grids.last.set(move.pos, move.side)).isEmpty
+      !grids.find(_ == setStoneWithKill(move)).isEmpty
 
 Motivation
-----------
+==========
 There was a single sentence in a single paper that I was reading for fun which caused this whole project to be set in motion (emphasis mine): 
 
   _"We elect not to encode move constraints beyond the ones created by the simple-ko rule, meaning   constraints stemming from super-ko rules, because they are rare, **harder to detected**,..."[1]_
 
+The first thing that popped in my head was: IT'S NOT HARDER IN SCALA!  In functional programming it would be quite fun & elegant to apply the super-ko rule.
 
+What's the Freakin' Rule
+========================
+The super-ko rule states that no move can cause a position that already existed in the game.  To identify a super-ko means you have to:
 
+1. Construct a temporary representation of the board after the move and,
+2. Compare that possible state of the board to all previous states to see if they match.
+
+Functional Like a Mofo
+======================
+So, how could we implement the two steps enumerated above in a functional (state-less) style?
+
+### 1. Construct a temporary representation
+
+Each board holds a history of board representations from the previous state of play:
+
+    class Board(val transitions : IndexedSeq[StateTransition] = Array[StateTransition](),
+                val boardDimension : BoardDimension = BoardDimension.STANDARD_BOARD_DIM) {
+    
+      val grids = {
+        val zero : Grid = (new CompactGrid(boardDimension))
+    
+        transitions.scanLeft(zero)((g,t) => t match {
+                                     case PosFlip(p,s) => g.set(p,s)
+                                     case m: Move => setStoneWithKill(m)})
+       }
+     ...
+
+The Board is constructed with an Indexed Sequence of StateTransitions.  Upon construction Board creates an internal value `grids` which is the result of the `scanLeft` function.  `scanLeft` does a fold left but keeps the intermediate values (see explanation below for fold left.  
 ### References
 
 [1] Christopher Clark, Amos Storkey [Teaching Deep Convolutional Neural Networks to Play Go](http://arxiv.org/abs/1412.3409).  2014
