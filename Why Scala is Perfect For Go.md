@@ -59,7 +59,7 @@ Now all we have to do is compare our possible state of the game to all previous 
 
 Voila
 =====
-With a single line of functional code I was able to do a rather remarkable feat of searching through the history of a game and determining whether or not the past was indeed prologue.
+With a couple lines of functional code I was able to do a rather remarkable feat: searching through the history of a game and determining whether or not the past was indeed prologue.
 
 ### References
 
