@@ -44,6 +44,7 @@ The `g.set` functions just flips the position `p` from any side to side `s`.  `s
 The meat of `setStoneWithKill` is the super awesome fold left function:
 
     val fallenSoldiers = //... a Set of Positions of stones that are dead 
+    
     (grids.last /: fallenSoldiers)(_.set(_, EMPTY)).set(move.pos, move.side)
 
 I bet you're asking: "WTF does that do?"  Martin Odersky said the `/:` symbol was supposed to look like a domino falling forward.  `grids.last`, we already know from before, is just the last state representation of the grid (consider `grids.last` to be our zero-th value).  All we have to do is define what it means when a grid falls into fallen soldiers with the following function: `_.set(_,EMPTY)`.  The first `_` is a grid and the second `_` is a fallenSoldier (a Position of a killed stone).  The result of the `set` function is a new grid with the updated state.  That new grid collides into the next domino, I mean Position, and so on until the final grid has no more dominos to fall into and is returned by the fold left.
