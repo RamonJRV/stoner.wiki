@@ -15,7 +15,7 @@ What's the Freakin' Rule?
 The super-ko rule states that no move can cause a position that already existed in the game.  To identify a super-ko means you have to:
 
 1. Construct a temporary representation of the board after the possible move and,
-2. Compare that possible state of the board to all previous states to see if they match.
+2. Compare that possible state of the board to all previous states to see if they match.  If there is a match that's a super-ko, which is an illegal move.
 
 Functional Like a Mofo
 ======================
