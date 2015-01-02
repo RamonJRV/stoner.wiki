@@ -37,7 +37,7 @@ Each board holds a history of board representations from the previous state of p
        }
      ...
 
-The Board is constructed with an Indexed Sequence of StateTransitions.  Upon construction Board creates an internal value `grids` which is the result of the `scanLeft` function.  `scanLeft` does a fold left but keeps the intermediate values (see explanation below for fold left.  
+The Board is constructed with an Indexed Sequence of StateTransitions.  Upon construction Board creates an internal value `grids` which is the result of the `scanLeft` function on the StateTransitions.  `scanLeft` does a fold left but keeps the intermediate values (see fold left explanation below).  
 
 The `g.set` functions just flips the position `p` from any side to side `s`.  `setStoneWithKill` is a whole other story.
 
