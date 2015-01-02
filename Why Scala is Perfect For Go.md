@@ -25,8 +25,8 @@ So, how could we implement the two steps enumerated above in a functional (state
 
 Each board holds a history of board representations from the previous state of play:
 
-    class Board(val transitions : IndexedSeq[StateTransition] = Array[StateTransition](),
-                val boardDimension : BoardDimension = BoardDimension.STANDARD_BOARD_DIM) {
+    class Board(val transitions : IndexedSeq[StateTransition] = ...
+                val boardDimension : BoardDimension = ...) {
     
       val grids = {
         val zero : Grid = (new CompactGrid(boardDimension))
