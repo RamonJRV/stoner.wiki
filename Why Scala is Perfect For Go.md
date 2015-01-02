@@ -10,8 +10,8 @@ There was a single sentence in a paper that I was reading for fun which caused t
 
 The first thing that popped in my head was: IT'S NOT HARDER IN SCALA!  In functional programming it would be quite fun & elegant to apply the super-ko rule.
 
-What's the Freakin' Rule
-========================
+What's the Freakin' Rule?
+=========================
 The super-ko rule states that no move can cause a position that already existed in the game.  To identify a super-ko means you have to:
 
 1. Construct a temporary representation of the board after the possible move and,
