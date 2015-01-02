@@ -42,6 +42,7 @@ The Board is constructed with an Indexed Sequence of StateTransitions.  Upon con
 The `g.set` functions just flips the position `p` from any side to side `s`.  `setStoneWithKill` is a whole other story.
 
 The meat of `setStoneWithKill` is the super awesome fold left function:
+
     val fallenSoldiers = //... a Set of Positions of stones that have been killed 
     (grids.last /: fallenSoldiers)(_.set(_, EMPTY)).set(move.pos, move.side)
 
