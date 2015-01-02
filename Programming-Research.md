@@ -2,4 +2,4 @@ Since there's never enough ways to re-invent the wheel I'll keep a log of the va
 
 * [Compact Memory Storage of Go Positions In Scala](https://github.com/RJRyV/stoner/wiki/Go-Grid-Representation-in-Scala)
 
-* [Functional Methods To Identify Super-Ko](https://github.com/RJRyV/stoner/wiki/Why-Scala-is-Perfect-For-Go---Dragonslayer)
+* [Functional Methods To Identify Super-Ko](https://github.com/RJRyV/stoner/wiki/Why-Scala-is-Perfect-For-Go)
