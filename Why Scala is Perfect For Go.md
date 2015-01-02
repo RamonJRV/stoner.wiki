@@ -1,6 +1,6 @@
 The [line of code](https://github.com/RJRyV/stoner/blob/master/src/main/scala/stoner/board/Board.scala) following this very paragraph (you looked didn't you) is exactly why I chose Scala to be stoner's "lingua franca" .  When I first heard of Scala my mind was taken back through dreadful memories in which I, dear reader, was a meek freshman at the bastion of {scientific, engineering} knowledge: MIT.  And during those cold, dark, days they would torture your beloved raconteur with puzzles of recursion and functional programming.  But recently, after several months of inspection and interrogation, I have found beauty in lines of code such as the following:
 
-    def isKo(move : Move) = !grids.find(_ == setStoneWithKill(move)).isEmpty
+    def isKo(move : Move) = !grids.exists(_ == setStoneWithKill(move))
 
 Motivation
 ==========
@@ -53,9 +53,9 @@ I bet you're asking: "WTF does that do?"  Martin Odersky said the `/:` symbol wa
 
 Now all we have to do is compare our possible state of the game to all previous states of the game:
 
-    def isKo(move : Move) : Boolean = !grids.find(_ == setStoneWithKill(move)).isEmpty
+    def isKo(move : Move) : Boolean = !grids.exists(_ == setStoneWithKill(move))
 
-`grids.find` will search through all of the previous grid states and look for a grid where the predicate is true, namely `_ == setStoneWithKill(move)`, e.g. is a previous grid `_` equal to our possible grid?  I hot-wired `hashCode` for the `Grid` class so it does internal representation equality instead of reference equality.  If the find cannot identify a previous grid that matches then its result is empty and is therefore not a ko!
+`grids.exists` will search through all of the previous grid states and look for a grid where the predicate is true, namely `_ == setStoneWithKill(move)`, e.g. is a previous grid `_` equal to our possible grid?  I hot-wired `hashCode` for the `Grid` class so it does internal representation equality instead of reference equality.  If there exists a previous grid that matches the possible new grid then it returns true as is therefore not a ko.
 
 Voila
 =====
