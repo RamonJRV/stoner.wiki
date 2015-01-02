@@ -1,10 +1,10 @@
-The line of code following this very paragraph is exactly why I chose Scala for this research environment (you looked didn't you).  When I first heard of Scala it took me back to terrible memories in which I, dear reader, was a meek freshman at the bastion of {scientific, engineering} knowledge: MIT.  And during those cold, dark, days they would torture your beloved story teller //FIXME with puzzles of recursion and functional programming.  But, after several months of inspection and interrogation I have found beauty in lines such as the following:
+The line of code following this very paragraph is exactly why I chose Scala for this research environment (you looked didn't you).  When I first heard of Scala it took me back to terrible memories in which I, dear reader, was a meek freshman at the bastion of {scientific, engineering} knowledge: MIT.  And during those cold, dark, days they would torture your beloved raconteur with puzzles of recursion and functional programming.  But recently, after several months of inspection and interrogation, I have found beauty in lines of code such as the following:
 
     def isKo(move : Move) = !grids.find(_ == setStoneWithKill(move)).isEmpty
 
 Motivation
 ==========
-There was a single sentence in a single paper that I was reading for fun which caused this whole project to be set in motion (emphasis mine): 
+There was a single sentence in a paper that I was reading for fun which caused this whole project to be set in motion (emphasis mine): 
 
   _"We elect not to encode move constraints beyond the ones created by the simple-ko rule, meaning   constraints stemming from super-ko rules, because they are rare, **harder to detected**,..."[1]_
 
@@ -14,7 +14,7 @@ What's the Freakin' Rule
 ========================
 The super-ko rule states that no move can cause a position that already existed in the game.  To identify a super-ko means you have to:
 
-1. Construct a temporary representation of the board after the move and,
+1. Construct a temporary representation of the board after the possible move and,
 2. Compare that possible state of the board to all previous states to see if they match.
 
 Functional Like a Mofo
@@ -45,7 +45,7 @@ The meat of `setStoneWithKill` is the super awesome fold left function:
     val fallenSoldiers = //... a Set of Positions of stones that have been killed 
     (grids.last /: fallenSoldiers)(_.set(_, EMPTY)).set(move.pos, move.side)
 
-I bet you're asking: "WTF does that do?"  Martin Odersky said the `/:` symbol was supposed to look like a domino falling forward.  `grids.last`, we already know from before, is just the last state representation of the grid.  All we have to do is define what it means when a grid falls into fallen soldiers: `_.set(_,EMPTY)`.  The first `_` is a grid and the second `_` is a fallenSoldier (a Position of a killed stone).  The result of the set function is a new grid with the updated state.  That new grid collides into the next domino, I mean Position, and so on until the final grid has no more dominos to fall into and is returned by the fold left.
+I bet you're asking: "WTF does that do?"  Martin Odersky said the `/:` symbol was supposed to look like a domino falling forward.  `grids.last`, we already know from before, is just the last state representation of the grid (consider `grids.last` to be our zero-th value).  All we have to do is define what it means when a grid falls into fallen soldiers with the following function: `_.set(_,EMPTY)`.  The first `_` is a grid and the second `_` is a fallenSoldier (a Position of a killed stone).  The result of the `set` function is a new grid with the updated state.  That new grid collides into the next domino, I mean Position, and so on until the final grid has no more dominos to fall into and is returned by the fold left.
 
 ###2. Compare that possible state
 
