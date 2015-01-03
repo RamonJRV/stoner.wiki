@@ -6,7 +6,7 @@ Motivation
 ==========
 There was a single sentence in a paper that I was reading for fun which caused this whole project to be set in motion (emphasis mine): 
 
-  _"We elect not to encode move constraints beyond the ones created by the simple-ko rule, meaning   constraints stemming from super-ko rules, because they are rare, **harder to detected**,..."[1]_
+  _"We elect not to encode move constraints beyond the ones created by the simple-ko rule, meaning   constraints stemming from super-ko rules, because they are rare, **harder to detect**,..."[1]_
 
 The first thing that popped in my head was: IT'S NOT HARDER IN SCALA!  In functional programming it would be quite fun & elegant to apply the super-ko rule.
 
