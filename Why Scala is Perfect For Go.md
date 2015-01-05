@@ -1,4 +1,6 @@
-The [line of code](https://github.com/RJRyV/stoner/blob/master/src/main/scala/stoner/board/Board.scala) following this very paragraph (you looked didn't you) is exactly why I chose Scala to be stoner's "lingua franca" .  When I first heard of Scala my mind was taken back through dreadful memories in which I, dear reader, was a meek freshman at the bastion of {scientific, engineering} knowledge: MIT.  And during those cold, dark, days they would torture your beloved raconteur with puzzles of recursion and functional programming.  But recently, after several months of inspection and interrogation, I have found beauty in lines of code such as the following:
+CODE IS AT: [stoner.board.Board](https://github.com/RJRyV/stoner/blob/master/src/main/scala/stoner/board/Board.scala)
+
+The line of code following this very paragraph (you looked didn't you) is exactly why I chose Scala to be stoner's "lingua franca" .  When I first heard of Scala my mind was taken back through dreadful memories in which I, dear reader, was a meek freshman at the bastion of {scientific, engineering} knowledge: MIT.  And during those cold, dark, days they would torture your beloved raconteur with puzzles of recursion and functional programming.  But recently, after several months of inspection and interrogation, I have found beauty in lines of code such as the following:
 
     def isKo(move : Move) = grids.exists(_ == setStoneWithKill(move))
 
