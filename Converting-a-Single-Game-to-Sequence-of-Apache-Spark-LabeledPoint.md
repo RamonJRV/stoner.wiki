@@ -22,6 +22,11 @@ This reads in a random sgf game into a [stoner.board.Game](https://github.com/RJ
 
     > import stoner.translate.GameToData._
     > val labeledPoints = gameToWinnerLabeledPoints(game)
+
+The labels correspond to 1.0 if a Grid representation was produced  by the winner of the game and 0.0 if the Grid representation was produced by the loser (i.e. the Grid after the player moved).
+
+To distribute the data to the cluster:
+
     > val rddLblPnts = sc.parallelize(labeledPoints)
 
 And now you're off to the races!  The data is now ready to be consumed by the [mllib](https://spark.apache.org/docs/latest/mllib-linear-methods.html) of Apache Spark.
