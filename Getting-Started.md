@@ -1,1 +1,7 @@
-TODO: Fill in.
+The First Rule of "Getting Started" is you must follow the instructions at [INSTALL.md](https://github.com/RJRyV/stoner/blob/master/INSTALL.md).
+
+The Second Rule of "Getting Started" is you must follow the instruction at [INSTALL.md](https://github.com/RJRyV/stoner/blob/master/INSTALL.md).
+
+After that ... let the stars be your guide and meander about the below links see how to play with stoner.
+
+**TODO : ADD LINKS :)**
