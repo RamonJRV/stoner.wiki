@@ -2,6 +2,6 @@ The First Rule of "Getting Started" is you must follow the instructions at [INST
 
 The Second Rule of "Getting Started" is you must follow the instruction at [INSTALL.md](https://github.com/RJRyV/stoner/blob/master/INSTALL.md).
 
-After that ... let the stars be your guide and meander about the below links see how to play with stoner.
+After that ... let the stars be your guide and meander about the below links to learn how to play with stoner.
 
 * [Converting a Single Game to Sequence of Apache Spark LabeledPoints](https://github.com/RJRyV/stoner/wiki/Converting-a-Single-Game-to-apache-spark-LabeledPoint)
