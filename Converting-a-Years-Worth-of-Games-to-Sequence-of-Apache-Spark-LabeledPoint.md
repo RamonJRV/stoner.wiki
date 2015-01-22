@@ -5,4 +5,6 @@ Reading in 1 year's worth of games and converting them to a stacked array of win
 MY SHIT STAYS TIGHT SON!
 ------------------------
 
+Go now my child into the world, for you have been blessed with the ability to convert sgf files, or directory structures containing sgf files, into a machine learning label & feature set that can be distributed across a cluster.  
+
 //31337
