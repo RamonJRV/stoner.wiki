@@ -8,4 +8,4 @@ NOTE: In all of the documentation 'STONER_HOME' refers to the location of the st
 
 * [Converting a Single Game to Sequence of Apache Spark LabeledPoints](https://github.com/RJRyV/stoner/wiki/Converting-a-Single-Game-to-Sequence-of-Apache-Spark-LabeledPoint)
 
-* [Converting a Years Worth of Games to Sequence of Apache Spark LabeledPoint](https://github.com/RJRyV/stoner/wiki/Converting-a-Years-Worth-of-Games-to-Sequence-of-Apache-Spark-LabeledPoint)
+* [Converting a Years Worth of Games to a Sequence of Apache Spark LabeledPoint](https://github.com/RJRyV/stoner/wiki/Converting-a-Years-Worth-of-Games-to-Sequence-of-Apache-Spark-LabeledPoint)
