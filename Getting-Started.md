@@ -6,6 +6,6 @@ After that ... let the stars be your guide and meander about the below links to 
 
 NOTE: In all of the documentation 'STONER_HOME' refers to the location of the stoner git repo that was cloned locally (.e.g. "/home/cookieMonster/gitRepos/stoner/").
 
-* [Converting a Single Game to Sequence of Apache Spark LabeledPoints](https://github.com/RJRyV/stoner/wiki/Converting-a-Single-Game-to-Sequence-of-Apache-Spark-LabeledPoint)
+* [Converting a Single Game to Sequence of Apache Spark LabeledPoints](https://github.com/RJRyV/stoner/wiki/Converting-a-Single-Game-to-Sequence-of-Apache-Spark-LabeledPoints)
 
 * [Converting a Years Worth of Games to a Sequence of Apache Spark LabeledPoint](https://github.com/RJRyV/stoner/wiki/Converting-a-Years-Worth-of-Games-to-a-Sequence-of-Apache-Spark-LabeledPoint)
