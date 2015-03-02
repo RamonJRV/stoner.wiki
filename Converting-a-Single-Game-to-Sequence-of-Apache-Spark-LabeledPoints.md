@@ -15,7 +15,7 @@ Scala Session
 
 Eventually spark returns control to a Scala REPL.  In the REPL:
 
-    > import import stoner.sgfParser.GoGoDParser._
+    > import stoner.sgfParser.GoGoDParser._
     > val game = getGamesFromSGFFile(GO_GO_D_DIR + "2014/2014-12-17a.sgf").head
 
 This reads in a random sgf game into a [stoner.board.Game](https://github.com/RJRyV/stoner/blob/master/src/main/scala/stoner/board/Game.scala) object.  Now we can translate the game into features and labels:
