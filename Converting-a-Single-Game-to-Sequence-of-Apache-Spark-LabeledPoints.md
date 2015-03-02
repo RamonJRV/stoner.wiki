@@ -6,7 +6,7 @@ Launching The Cluster
 At a shell command execute the following:
 
     > cd STONER_HOME ; sbt test ; sbt package
-    > spark-shell --master local[*] --jars target/scala-2.10/stoner.jar
+    > spark-shell --master local[*] --jars target/scala-2.10/stoner.jar --driver-memory 4g
 
 This will launch an apache spark with the number of nodes tuned to the number of cores available on the local machine.
 
