@@ -37,7 +37,7 @@ How does the naive approach hold up?
 
 # "Compact" Approach
 
-After the naive attempt I watched 2 more episodes of The Wire and then I realized: my package is too big for my heroin, I mean bits.  I'm using a 8 bits to hold 1 of 3 possible values.  I only need 2 bits for that!
+After the naive attempt I watched 2 more episodes of The Wire and then I realized: my package is too big for my heroin, I mean bits.  I'm using a 8 bits to hold 1 of 3 possible values.  I only need 2 bits (`b0` & `b1`) for that!
 
     side   b1  b0
     EMPTY   0   0
